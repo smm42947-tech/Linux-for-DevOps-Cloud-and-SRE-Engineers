@@ -1,0 +1,140 @@
+# **LINUX PRODUCTION SUPPORT QUICK GUIDE (ADVANCED)**
+
+### *Includes AWK • SED • GREP • FIND • Networking • Logs • Performance*
+
+***
+
+# 1. LOG ANALYSIS (Most used in P1/P2)
+
+tail -f app.log                        # Live logs
+tail -n 200 app.log                    # Last 200 lines
+grep -i "error" app.log                # Search text
+grep -iE "error|timeout" app.log       # Multiple matches
+grep -n "Exception" app.log            # Line numbers
+grep -i "fatal" -C 3 app.log           # Context lines
+
+***
+
+# 2. GREP – Power Searching
+
+grep -i "fail" file                    # Case-insensitive
+grep -r "timeout" /var/log             # Recursive search
+grep -n "pattern" file                 # Line numbers
+grep -v "success" file                 # Exclude pattern
+grep -o "error" file | wc -l           # Count occurrences
+
+***
+
+# 3. AWK – Extract Fields, Filter, Summaries
+
+awk '{print $1}' file.txt              # Print column 1
+awk -F ":" '{print $1,$3}' /etc/passwd # Custom delimiter
+awk '$3 > 1000' /etc/passwd            # Conditional filter
+awk '{sum+=$2} END {print sum}' file   # Sum a column
+
+***
+
+# ✂️ 4. SED – Edit/Replace Text
+
+sed 's/old/new/' file.txt              # Replace first
+sed 's/error/fix/g' file.txt           # Replace all
+sed -i 's/debug/info/g' app.log        # In-place edit
+sed -n '10,20p' file.txt               # Print lines 10–20
+
+***
+
+# 🔍 5. FIND – Search Files Like a Pro
+
+find / -name "config.yaml"             # Find by name
+find . -type f -size +100M             # Large files
+find /var/log -mtime -1                # Modified < 1 day
+find . -name "*.log" -delete           # Delete files
+
+***
+
+# ⚙️ 6. SERVICE & SYSTEMD TROUBLESHOOTING
+
+systemctl status nginx                 # Service status
+systemctl restart nginx                # Restart
+systemctl start/stop nginx             # Start/stop
+journalctl -u nginx -f                 # Live service logs
+journalctl -u nginx -n 200             # Last 200 lines
+
+***
+
+# 7. PROCESS & PERFORMANCE
+
+ps aux --sort=-%cpu | head             # High CPU
+ps aux --sort=-%mem | head             # High memory
+ps -ef | grep java                     # Find process
+top                                     # Live monitoring
+mpstat -P ALL 1                        # CPU per core
+free -mh                                # Memory usage
+uptime                                  # Load average
+
+***
+
+# 8. NETWORK, PORTS, API CHECKS
+
+ss -tulpn                               # All open ports
+lsof -i :8080                           # Port usage
+curl -I http://localhost:8080/health    # API health
+curl -v https://api.example.com         # Debug API
+ping google.com                         # Connectivity
+traceroute server.company.com           # Route
+nslookup api.company.com                # DNS check
+
+***
+
+# 9. DISK, SPACE & INODE ISSUES
+
+df -h                                   # Disk usage
+df -i                                   # Inode usage
+du -sh * | sort -rh | head              # Largest folders
+find / -type f -size +500M              # Big files
+find /var/log -mtime +7 -delete         # Cleanup old logs
+
+***
+
+# 10. PERMISSIONS & OWNERSHIP
+
+ls -l                                   # File permissions
+chmod 755 script.sh                     # Add execute
+chmod -R 755 /opt/app                   # Recursive perms
+chown user:group file                   # Change owner
+lsof file                               # Who is using file
+
+***
+
+# 11. CRON & SCHEDULED JOBS
+
+crontab -l                              # User cron
+sudo crontab -l -u appuser              # App user cron
+grep CRON /var/log/syslog               # Cron logs
+
+***
+
+# 12. FILESYSTEM / NFS
+
+df -hT                                  # Filesystem types
+mount | grep nfs                        # NFS check
+showmount -e <server>                   # NFS exports
+
+***
+
+# 13. BACKUP & FILE SYNC
+
+cp config.yaml config.yaml.bak          # Backup
+rsync -av src/ dest/                    # Sync folders
+
+***
+
+# 🛡 14. SYSTEM INFO (Start of any incident)
+
+uname -a
+cat /etc/os-release
+hostname
+uptime
+who -a
+
+***
